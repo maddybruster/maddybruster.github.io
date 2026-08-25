@@ -1,6 +1,7 @@
 ---
 title: "carinaimbornone.com"
-category: website
+category: design
+tags: ["website"]
 slug: "cim-website"
 siteurl: "https://carina-imbornone.com"
 date: 2025-09-01

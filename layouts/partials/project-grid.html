@@ -1,15 +1,5 @@
-{{ $cat := .category }}
 {{ $allProjects := where site.RegularPages "Section" "projects" }}
-{{ $filtered := $allProjects }}
-{{ if $cat }}
-    {{ $filtered = slice }}
-    {{ range $allProjects }}
-        {{ if in .Params.category $cat }}
-            {{ $filtered = $filtered | append . }}
-        {{ end }}
-    {{ end }}
-{{ end }}
-{{ $sorted := sort $filtered "Date" "desc" }}
+{{ $sorted := sort $allProjects "Date" "desc" }}
 
 {{ if $sorted }}
 <div class="projects-grid">

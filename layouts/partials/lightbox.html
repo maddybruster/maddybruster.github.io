@@ -1,0 +1,27 @@
+<script>
+(function() {
+    document.addEventListener("mousedown", event => {
+        if (event.target.closest('.site-nav')) return;
+        if (document.body.getElementsByClassName('modal').length > 0) return;
+
+        var elements = document.elementsFromPoint(event.clientX, event.clientY);
+        elements.forEach(function(element) {
+            if (element.classList.contains("lightbox-img")) {
+                var container = element.closest("[data-full]");
+                var full = element.getAttribute("data-full") || (container && container.getAttribute("data-full"));
+                var src = full || element.currentSrc || element.src;
+
+                var modal = document.createElement("div");
+                modal.setAttribute("class", "modal");
+                document.body.append(modal);
+
+                var newImage = document.createElement("img");
+                newImage.setAttribute("src", src);
+                modal.append(newImage);
+
+                modal.onclick = () => { modal.remove(); };
+            }
+        });
+    });
+})();
+</script>

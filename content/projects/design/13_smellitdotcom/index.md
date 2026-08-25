@@ -1,9 +1,11 @@
 ---
 title: "smell.it.com"
 slug: "smellit-dotcom"
-category: website
-status: "draft"
-date: 2026-06-30
+category: design
+tags: ["web design, web development, hugo"]
+status: published
+siteurl: "https://smell.it.com"
+date: 2026-08-24
 ---
 
-Website for NYC smell-o-vision artist mr hollywood. coming soon. 
+Website for NYC smell-o-vision artist mr hollywood.  

@@ -1,9 +1,6 @@
 <header class="post-header mb-4">
     <h1 class="post-title">{{ .Params.title | markdownify }}</h1>
     <div class="post-meta">
-        {{ with .Params.category }}
-        <p class="post-meta-category mb-0">{{ if reflect.IsSlice . }}{{ delimit . ", " }}{{ else }}{{ . }}{{ end }}</p>
-        {{ end }}
         {{ with .Params.tags }}
         <p class="post-meta-tags mb-0">tagged: {{ delimit . ", " }}</p>
         {{ end }}

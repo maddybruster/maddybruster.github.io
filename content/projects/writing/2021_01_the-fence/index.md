@@ -1,5 +1,5 @@
 ---
-layout: writing
+type: blog
 title: "On *The Fence* Magazine for Eye on Design"
 category: writing
 slug: "the-fence-aiga"

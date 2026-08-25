@@ -7,8 +7,7 @@
 {{ else }}
 <a href="{{ .RelPermalink }}" class="project-card">
 {{ end }}
-    {{ $isWebsite := eq .Params.category "website" }}
-    <div class="project-image{{ if not $featured }} project-image--placeholder{{ end }}{{ if $isWebsite }} project-image--website{{ end }}">
+    <div class="project-image{{ if not $featured }} project-image--placeholder{{ end }}">
         {{ if $featured }}
             {{ partial "responsive-image.html" (dict "image" $featured "alt" .Title "sizes" "(max-width: 768px) 100vw, 33vw" "widths" (slice 400 800 1200) "loading" "lazy" "defer" true) }}
         {{ end }}
@@ -17,7 +16,6 @@
         {{ with .Params.title }}<p class="project-oneline pr-3">{{ . | markdownify }}</p>{{ end }}
         {{ $year := or .Params.year (.Date.Format "2006") }}
         {{ $parts := slice }}
-        {{ with .Params.category }}{{ $parts = $parts | append . }}{{ end }}
         {{ range .Params.tags }}{{ $parts = $parts | append . }}{{ end }}
         {{ $parts = $parts | append $year }}
         <p class="project-meta">{{ delimit $parts ", " }}</p>

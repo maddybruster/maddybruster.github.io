@@ -1,5 +1,5 @@
 ---
-layout: writing
+type: blog
 title: "for nyra skyline"
 category: writing
 slug: "deserts-are-not-empty"

@@ -1,7 +1,8 @@
 ---
 title: "susannah-jacob.com"
 date: 2021-09-01
-category: web
+category: design
+tags: ["website"]
 slug: "susannah-jacob"
 ---
 

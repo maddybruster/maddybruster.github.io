@@ -1,5 +1,5 @@
 ---
-layout: writing
+type: blog
 title: "on co-op design studios, with Partner & Partners"
 category: writing
 slug: "worker-owned-studio"

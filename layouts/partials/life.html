@@ -46,7 +46,7 @@
                 {{ if $monthKey }}
                     {{ $isLandscape := gt $image.Width $image.Height }}
                     <div class="life-grid-item{{ if $isLandscape }} is-landscape{{ end }}" data-index="{{ $index }}" data-full="{{ $image.RelPermalink }}" data-month="{{ $monthKey }}" data-month-label="{{ $label }}">
-                        {{ partial "responsive-image.html" (dict "image" $image "alt" "" "class" "life-image w-100" "sizes" (cond $isLandscape "(max-width: 768px) 100vw, 66vw" "(max-width: 768px) 50vw, 33vw") "loading" "lazy" "attrs" (dict "data-full" $image.RelPermalink) "defer" true "width" $image.Width "height" $image.Height) }}
+                        {{ partial "responsive-image.html" (dict "image" $image "alt" "" "class" "life-image lightbox-img w-100" "sizes" (cond $isLandscape "(max-width: 768px) 100vw, 66vw" "(max-width: 768px) 50vw, 33vw") "loading" "lazy" "attrs" (dict "data-full" $image.RelPermalink) "defer" true "width" $image.Width "height" $image.Height) }}
                     </div>
                 {{ end }}
             {{ end }}
@@ -140,41 +140,12 @@
         ro.observe(grid);
     })();
 
-    // Lightbox functionality
+    // Lightbox click targets are wired up by the shared lightbox partial (see nav.html)
     window.onload = function() {
         var imageNodes = document.querySelectorAll(".gallery-life .life-image");
 
         for (var i = 0; i < imageNodes.length; i++) {
             imageNodes[i].setAttribute("id", "life-image-" + i);
         }
-
-        document.addEventListener("mousedown", event => {
-            if (event.target.closest('.site-nav')) return;
-            if (document.body.getElementsByClassName('modal').length > 0) {
-                return;
-            }
-
-            let elements = document.elementsFromPoint(event.clientX, event.clientY);
-            elements.forEach(function(element) {
-                if (element.classList.contains("life-image")) {
-                    var container = element.closest(".life-grid-item");
-                    var full = element.getAttribute("data-full");
-                    if (!full && container) {
-                        full = container.getAttribute("data-full");
-                    }
-                    var src = full || element.currentSrc || element.src;
-
-                    const modal = document.createElement("div");
-                    modal.setAttribute("class", "modal");
-                    document.body.append(modal);
-
-                    const newImage = document.createElement("img");
-                    newImage.setAttribute("src", src);
-                    modal.append(newImage);
-
-                    modal.onclick = () => { modal.remove(); };
-                }
-            });
-        });
     };
 </script>

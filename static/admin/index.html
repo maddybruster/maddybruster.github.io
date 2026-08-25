@@ -780,11 +780,12 @@ async function saveProject() {
   const slug    = val('f-slug') || slugify(title);
   if (!title || !date) { setStatus('err', 'title and date required'); return; }
   const fmLines = [`title: "${title}"`, `date: ${date}`, `category: ${cat}`, `slug: "${slug}"`];
+  if (cat === 'writing') fmLines.push(`type: blog`);
   if (cover)         fmLines.push(`cover: "${cover}"`);
   if (siteurl)       fmLines.push(`siteurl: "${siteurl}"`);
   if (status)        fmLines.push(`status: ${status}`);
   if (S.tags.length) fmLines.push(`tags: [${S.tags.map(t => `"${t}"`).join(', ')}]`);
-  fmLines.push(...extraFmLines(['title','date','category','slug','cover','siteurl','status','tags']));
+  fmLines.push(...extraFmLines(['title','date','category','slug','cover','siteurl','status','tags','type']));
   const fmText = fmLines.join('\n');
   const content = `---\n${fmText}\n---\n\n${body.trim()}\n`;
 

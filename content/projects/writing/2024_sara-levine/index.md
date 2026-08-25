@@ -1,5 +1,5 @@
 ---
-layout: writing
+type: blog
 title: "the Creative Independent: Sara Levine"
 category: writing
 slug: "sara-levine-interview"

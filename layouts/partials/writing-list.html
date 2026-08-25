@@ -1,8 +1,7 @@
 {{ $allProjects := where site.RegularPages "Section" "projects" }}
 {{ $filtered := slice }}
 {{ range $allProjects }}
-    {{ $cat := .Params.category }}
-    {{ $catMatch := or (eq $cat "writing") (and (reflect.IsSlice $cat) (in $cat "writing")) }}
+    {{ $catMatch := eq .Params.category "writing" }}
     {{ $tagMatch := in .Params.tags "writing" }}
     {{ if or $catMatch $tagMatch }}
         {{ $filtered = $filtered | append . }}

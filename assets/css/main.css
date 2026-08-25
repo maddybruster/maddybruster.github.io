@@ -364,12 +364,6 @@ details.accordion p, details.accordion p:hover {
     background: #efefef;
 }
 
-.project-image--website img,
-.post-images--website img {
-    border: 1px solid #f2f2f2;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-}
-
 
 .project-info {
     display: flex;
@@ -846,6 +840,10 @@ margin-right: calc(1.5* var(--standard-spacer));
 
 
 
+.lightbox-img {
+    cursor: pointer;
+}
+
 /* Image modal */
 .modal {
     width: 100%;
@@ -1009,6 +1007,30 @@ margin-right: calc(1.5* var(--standard-spacer));
     gap: var(--space-4);
 }
 
+@media (min-width: 768px) {
+    .post-article {
+        flex-direction: row;
+        align-items: flex-start;
+        gap: var(--space-5);
+    }
+}
+
+/* Left info column (title, meta, description) — right: image column, then leftover space */
+.project-detail {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+@media (min-width: 768px) {
+    .project-detail {
+        width: var(--sidebar-width, 22rem);
+        flex-shrink: 0;
+        position: sticky;
+        top: var(--nav-height);
+    }
+}
+
 .post-header {
     display: flex;
     flex-direction: column;
@@ -1019,6 +1041,11 @@ margin-right: calc(1.5* var(--standard-spacer));
     .post-header,
     .post-content {
         max-width: 70%;
+    }
+
+    .project-detail .post-header,
+    .project-detail .post-content {
+        max-width: none;
     }
 }
 
@@ -1067,10 +1094,13 @@ margin-right: calc(1.5* var(--standard-spacer));
     height: auto;
 }
 
-/* Rein in oversized post images on large desktop screens */
-@media (min-width: 1024px) {
+/* Image column sits beside the info column and stops at a fixed width,
+   leaving open space to the right rather than stretching full-bleed */
+@media (min-width: 768px) {
     .post-images {
-        padding-right: 10%;
+        flex: 1 1 auto;
+        min-width: 0;
+        max-width: 640px;
     }
 }
 
@@ -1215,8 +1245,9 @@ margin-right: calc(1.5* var(--standard-spacer));
 }
 
 @media (min-width: 768px) {
+    #view-work,
     #view-life {
-        max-width: 75vw;
+        max-width: 76.5vw;
         margin-left: auto;
         margin-right: auto;
     }
@@ -1307,21 +1338,34 @@ background-color: var(--link-hover);
     min-width: 0;
 }
 
-.blog-list-date, .blog-post-date {
+.blog-list-date {
     font-size: var(--font-size-small);
     white-space: nowrap;
     flex-shrink: 0;
 }
 
-.blog-post-header {
-    margin-bottom: var(--space-4);
+.blog-post .post-header {
+    margin-bottom: var(--space-3);
 }
 
-.blog-post-title {
-    margin-bottom: var(--space-1);
+@media (min-width: 768px) {
+    .blog-post .post-header {
+        max-width: 100%;
+    }
+}
+
+.blog-post-date {
+    display: block;
+    font-size: var(--font-size-small);
+    color: var(--text-light);
+    margin-bottom: var(--space-4);
 }
 
 .blog-post-content {
     max-width: 100%;
+}
+
+.blog-post-images {
+    margin-top: var(--space-4);
 }
 
