@@ -1,5 +1,6 @@
 ---
 title: "All Possible Copies"
+display_title: "All Possible Copies"
 date: 2018-09-01
 category: design
 slug: "all-possible-copies"

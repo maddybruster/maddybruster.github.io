@@ -1,5 +1,6 @@
 ---
 title: "Phenomenal World Books"
+display_title: "Phenomenal World Books series"
 date: 2021-06-01
 category: design
 slug: "phenomenal-world-books"

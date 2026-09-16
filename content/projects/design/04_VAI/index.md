@@ -1,5 +1,6 @@
 ---
 title: "vanalen.org"
+display_title: "Van Alen Institute website"
 date: 2023-01-01
 category: design
 slug: "van-alen-institute"

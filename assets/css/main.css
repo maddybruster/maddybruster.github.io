@@ -198,7 +198,14 @@ p.bio {
     padding:1rem;
 }
 
-.section.sorted-writing a {
+.section.naming {
+    background-color: lightgoldenrodyellow;
+    padding: 1rem;
+}
+
+.section.sorted-writing a,
+.section.naming a
+ {
     text-decoration: none;
 }
 
@@ -332,6 +339,10 @@ details.accordion p, details.accordion p:hover {
 
 .project-card--draft .project-image img {
     opacity: 0.5;
+}
+
+.project-card--draft .project-oneline {
+    color: var(--text-light);
 }
 
 .project-card--draft .project-image::after {
@@ -1247,7 +1258,7 @@ margin-right: calc(1.5* var(--standard-spacer));
 @media (min-width: 768px) {
     #view-work,
     #view-life {
-        max-width: 76.5vw;
+        max-width: 87.5vw;
         margin-left: auto;
         margin-right: auto;
     }

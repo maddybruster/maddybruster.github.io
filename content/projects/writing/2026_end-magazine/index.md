@@ -1,6 +1,7 @@
 ---
 type: blog
 title: "The End Magazine, Issue 5: Shame"
+display_title: "The End Magazine, Issue 5: Shame"
 date: 2026-01-01
 category: writing
 slug: "end-magazine-shame"

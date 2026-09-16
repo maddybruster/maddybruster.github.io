@@ -1,5 +1,6 @@
 ---
 title: "Reading 101"
+display_title: "ongoing program identity, Reading 101"
 category: design
 slug: "reading-101"
 date: 2025-10-01

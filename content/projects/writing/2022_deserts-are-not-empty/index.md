@@ -1,6 +1,7 @@
 ---
 type: blog
 title: "for nyra skyline"
+display_title: "book review for NYRA skyline"
 category: writing
 slug: "deserts-are-not-empty"
 date: 2022-11-04

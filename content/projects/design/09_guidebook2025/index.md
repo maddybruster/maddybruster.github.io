@@ -1,5 +1,6 @@
 ---
 title: "Locavore Guide 2025"
+display_title: "Locavore Guide to Shopping NYC, 2025"
 date: 2025-08-01
 category: design
 slug: "locavore-guide"

@@ -1,5 +1,6 @@
 ---
 title: "interferencearchive.org"
+display_title: "Interference Archive website"
 date: 2021-12-01
 category: design
 slug: "interference-archive"

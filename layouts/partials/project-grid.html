@@ -1,5 +1,6 @@
 {{ $allProjects := where site.RegularPages "Section" "projects" }}
-{{ $sorted := sort $allProjects "Date" "desc" }}
+{{ $visibleProjects := where $allProjects "Params.status" "ne" "hide" }}
+{{ $sorted := sort $visibleProjects "Date" "desc" }}
 
 {{ if $sorted }}
 <div class="projects-grid">

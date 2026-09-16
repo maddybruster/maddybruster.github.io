@@ -1,5 +1,6 @@
 ---
 title: "CTOHA identity"
+display_title: "identity for the CTOHA"
 category: design
 slug: "ctoha"
 date: 2025-06-01

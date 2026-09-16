@@ -1,5 +1,6 @@
 ---
 title: "PW Books logo"
+display_title: "PW Books identity"
 date: 2021-06-01
 category: design
 slug: "pw-books-logo"

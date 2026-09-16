@@ -1,5 +1,6 @@
 ---
 title: "georgicapettus.com"
+display_title: "website for playwright Georgica Pettus"
 date: 2026-06-09
 category: design
 slug: "georgicapettus-website"

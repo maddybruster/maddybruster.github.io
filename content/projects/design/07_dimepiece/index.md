@@ -1,6 +1,7 @@
 ---
 type: blog
 title: "for Dimepiece magazine: on the .beat watch"
+display_title: "for Dimepiece magazine: on the .beat watch"
 category: design
 tags: ["writing"]
 slug: "dimepiece"

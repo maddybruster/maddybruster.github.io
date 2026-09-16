@@ -1,5 +1,6 @@
 ---
 title: "carinaimbornone.com"
+display_title: "website for writer Carina Imbornone"
 category: design
 tags: ["website"]
 slug: "cim-website"

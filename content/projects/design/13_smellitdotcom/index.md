@@ -1,5 +1,6 @@
 ---
 title: "smell.it.com"
+display_title: "smell.it.com – website design, development"
 slug: "smellit-dotcom"
 category: design
 tags: ["web design, web development, hugo"]

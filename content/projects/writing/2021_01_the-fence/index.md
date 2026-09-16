@@ -1,6 +1,7 @@
 ---
 type: blog
 title: "On *The Fence* Magazine for Eye on Design"
+display_title: "On *The Fence* Magazine for Eye on Design"
 category: writing
 slug: "the-fence-aiga"
 date: 2022-09-01

@@ -1,5 +1,6 @@
 ---
 title: "phenomenalworld.org"
+display_title: "Phenomenal World website"
 category: design
 slug: "phenomenal-world"
 siteurl: "https://phenomenalworld.org"
