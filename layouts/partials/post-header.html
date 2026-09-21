@@ -1,5 +1,5 @@
 <header class="post-header mb-4">
-    <h1 class="post-title">{{ .Params.title | markdownify }}</h1>
+    <h1 class="post-title">{{ .Params.display_title | markdownify }}</h1>
     <div class="post-meta">
         {{ with .Params.tags }}
         <p class="post-meta-tags mb-0">tagged: {{ delimit . ", " }}</p>

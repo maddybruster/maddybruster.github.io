@@ -6,6 +6,8 @@ category: design
 status: draft
 slug: "sugar-cube-issue-one"
 tags: ["identity", "print design", "print"]
+description: |
+  Tk.
 ---
 
-Tk.
+![Sugar Cube magazine issue 1](<sugar-cube-preview copy.png>)

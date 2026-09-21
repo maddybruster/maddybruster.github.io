@@ -11,24 +11,23 @@
 <div class="page-layout">
 <div class="page-content">
 <main class="content post-single">
-    {{ $images := .Resources.ByType "image" }}
+    {{/* Design/object project pages split into a text column (left) and an image
+         column (right). The description lives in front matter (supports markdown
+         and raw HTML) for the left column; the markdown body renders as-is into
+         the right column, so it can freely hold images, captions, or any other
+         HTML, in whatever order it's written. Writing posts use `type: blog`
+         and layouts/blog/single.html instead, with a single text column. */}}
     <article class="post-article">
 
         <div class="project-detail">
             {{ partial "post-header.html" . }}
-            {{ with .Content }}
-            <div class="post-content">{{ . | safeHTML }}</div>
+            {{ with .Params.description }}
+            <div class="post-content">{{ . | markdownify }}</div>
             {{ end }}
         </div>
 
-        {{/* Writing posts place images inline in the body (![](file)); never auto-dump the
-             whole bundle as a gallery for them, even if the `layout` field is missing. */}}
-        {{ if and $images (ne .Params.category "writing") }}
-        <div class="post-images">
-            {{ range $images }}
-            {{ partial "responsive-image.html" (dict "image" . "alt" $.Title "class" "lightbox-img" "sizes" "(max-width: 768px) 100vw, 600px" "widths" (slice 400 800 1200 1600 2000) "loading" "lazy") }}
-            {{ end }}
-        </div>
+        {{ with .Content }}
+        <div class="post-images">{{ . | safeHTML }}</div>
         {{ end }}
 
     </article>

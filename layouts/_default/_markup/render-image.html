@@ -1,13 +1,18 @@
 {{- $dest := .Destination -}}
 {{- $alt := .Text | plainify -}}
+{{- $caption := .Title | default "" -}}
 {{- $isExternal := or (strings.HasPrefix $dest "http://") (strings.HasPrefix $dest "https://") (strings.HasPrefix $dest "//") -}}
 {{- if $isExternal -}}
-<img src="{{ $dest | safeURL }}" alt="{{ $alt }}"{{ with .Title }} title="{{ . }}"{{ end }} class="post-body-img lightbox-img" loading="lazy" decoding="async" />
+	{{- if $caption }}<figure class="post-figure">{{ end -}}
+<img src="{{ $dest | safeURL }}" alt="{{ $alt }}" class="post-body-img lightbox-img" loading="lazy" decoding="async" />
+	{{- if $caption }}<figcaption class="post-caption">{{ $caption }}</figcaption></figure>{{ end -}}
 {{- else -}}
 	{{- $res := .Page.Resources.GetMatch $dest -}}
 	{{- if $res -}}
-		{{ partial "responsive-image.html" (dict "image" $res "alt" $alt "class" "post-body-img lightbox-img" "loading" "lazy") }}
+		{{ partial "responsive-image.html" (dict "image" $res "alt" $alt "caption" $caption "class" "post-body-img lightbox-img" "loading" "lazy") }}
 	{{- else -}}
-<img src="{{ $dest | safeURL }}" alt="{{ $alt }}"{{ with .Title }} title="{{ . }}"{{ end }} class="post-body-img lightbox-img" loading="lazy" decoding="async" />
+		{{- if $caption }}<figure class="post-figure">{{ end -}}
+<img src="{{ $dest | safeURL }}" alt="{{ $alt }}" class="post-body-img lightbox-img" loading="lazy" decoding="async" />
+		{{- if $caption }}<figcaption class="post-caption">{{ $caption }}</figcaption></figure>{{ end -}}
 	{{- end -}}
 {{- end -}}

@@ -18,17 +18,6 @@
             {{ with .Content }}
             <div class="post-content blog-post-content">{{ . | safeHTML }}</div>
             {{ end }}
-
-            {{ if .Params.images }}
-            {{ $images := .Resources.ByType "image" }}
-            {{ if $images }}
-            <div class="post-images blog-post-images">
-                {{ range $images }}
-                {{ partial "responsive-image.html" (dict "image" . "alt" $.Title "class" "lightbox-img" "sizes" "(max-width: 768px) 100vw, 600px" "widths" (slice 400 800 1200 1600 2000) "loading" "lazy") }}
-                {{ end }}
-            </div>
-            {{ end }}
-            {{ end }}
         </article>
         <a href="{{ if eq .Section "blog" }}/blog/{{ else }}{{ .Site.BaseURL }}{{ end }}" class="post-back">{{ if eq .Section "blog" }}← all posts{{ else }}← back{{ end }}</a>
     </main>

@@ -8,8 +8,7 @@ slug: "end-magazine-shame"
 tags: ["fiction"]
 ---
 
-Five stories <br> 
-\"My Punishment,\" \"Trivial Pursuit,\" \"The Rules,\" \"The Wrong Track,\" \"Dead Ends\"<br> 
+Five stories:\"My Punishment,\" \"Trivial Pursuit,\" \"The Rules,\" \"The Wrong Track,\" \"Dead Ends\"<br> 
 for  [The End Magazine](https://www.theendmagazine.net/) Issue 5, \"Shame\"
 
-![](my_punishment_01.png)
+![alt text](01_the-end_my_punishment_01.png)

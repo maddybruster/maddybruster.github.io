@@ -194,8 +194,8 @@ p.bio {
 }
 
 .section.sorted-writing {
-    background-color: #cbecf7;
-    padding:1rem;
+  /*  background-color: #cbecf7;
+    padding:1rem; */
 }
 
 .section.naming {
@@ -320,8 +320,8 @@ details.accordion p, details.accordion p:hover {
 /* Projects grid — 3 columns, generous space between rows */
 .projects-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    column-gap: var(--space-4);
+    grid-template-columns: repeat(4, 1fr);
+    column-gap: var(--space-3);
     row-gap: var(--space-6);
     width: 100%;
 }
@@ -341,6 +341,10 @@ details.accordion p, details.accordion p:hover {
     opacity: 0.5;
 }
 
+.project-oneline {
+    font-size: var(--font-size-small);
+}
+
 .project-card--draft .project-oneline {
     color: var(--text-light);
 }
@@ -349,7 +353,7 @@ details.accordion p, details.accordion p:hover {
     content: "coming soon";
     white-space: pre;
     position: absolute;
-    bottom:5%;
+    bottom:15px;
     left: 5%;
     font-size: var(--font-size-small);
     line-height: 1;
@@ -1111,7 +1115,7 @@ margin-right: calc(1.5* var(--standard-spacer));
     .post-images {
         flex: 1 1 auto;
         min-width: 0;
-        max-width: 640px;
+        
     }
 }
 
@@ -1131,6 +1135,20 @@ margin-right: calc(1.5* var(--standard-spacer));
     max-width: 100%;
     height: auto;
     margin: var(--space-3) 0;
+}
+
+.post-figure {
+    margin: var(--space-3) 0;
+}
+
+.post-figure .post-body-img {
+    margin: 0;
+}
+
+.post-caption {
+    font-size: var(--font-size-small);
+    color: var(--text-light);
+    margin-top: var(--space-2);
 }
 
 .post-content h2 {
