@@ -10,9 +10,9 @@ buildFuture = true
   # Public URL of the R2 bucket that holds life photos + life.json
   lifeURL = 'https://life.maddybruster.com'
 
-# Re-fetch Are.na / life.json at most every 10 minutes while running hugo server
+# Always fetch Are.na / life.json fresh (one request per build), so new captions show on restart
 [caches.getresource]
-  maxAge = '10m'
+  maxAge = 0
 
 ignoreFiles = ['\.tmp\.\d+\.[0-9a-f]+$']
 
