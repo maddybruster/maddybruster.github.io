@@ -195,7 +195,15 @@ p.bio {
     min-width: 0;
 }
 
+/* Sticky footer: on short pages the footer sits at the bottom of the window (body has my-2) */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100svh - 2 * var(--space-2));
+}
+
 .site-footer {
+    margin-top: auto;
     padding-top: var(--space-4);
     margin-left: calc(-1 * var(--space-3));
     margin-right: calc(-1 * var(--space-3));
