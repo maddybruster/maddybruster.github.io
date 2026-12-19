@@ -15,3 +15,6 @@ Thumbs.db
 
 # Local env (contains secrets)
 .env
+
+# Life photos waiting to upload (npm run life)
+life-inbox/

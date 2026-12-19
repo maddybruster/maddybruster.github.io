@@ -20,6 +20,9 @@
             <section id="view-work" class="content-section">
                 {{ partial "work.html" . }}
             </section>
+            <section id="view-about" class="content-section blog-layout">
+                {{ partial "about.html" . }}
+            </section>
             {{ if site.Params.showDevSections }}
             <section id="view-blog" class="content-section">
                 {{ partial "blog.html" . }}
@@ -27,13 +30,7 @@
             {{ end }}
 </main>
 
-<footer class="site-footer">
-    <div id="about">{{ partial "footer.html" }}</div>
-    <div class="site-credits flex flex-col flex-lg-row">
-        <span>© {{ now.Format "2006" }}, maddy bruster &nbsp;design & art direction &nbsp;<span class="location m-0">Brooklyn, NY</span> &nbsp;Last updated: {{ now.Format "January 2, 2006" }}</span>
-        <a href="#top">back to top</a>
-    </div>
-</footer>
+{{ partial "footer.html" . }}
 <script>
     (function() {
         const toggles = Array.from(document.querySelectorAll('[data-target]'));
@@ -49,8 +46,8 @@
                 toggle.checked = state[targetId] || false;
             });
         } else {
-            // First page load - randomly select one enabled section
-            const enabledToggles = toggles.filter(toggle => !toggle.disabled);
+            // First page load - randomly select one enabled section (never about)
+            const enabledToggles = toggles.filter(toggle => !toggle.disabled && toggle.getAttribute('data-target') !== 'view-about');
             if (enabledToggles.length > 0) {
                 const randomIndex = Math.floor(Math.random() * enabledToggles.length);
                 enabledToggles[randomIndex].checked = true;
@@ -133,7 +130,7 @@
     // Memo: fixed at bottom until footer enters view, then scrolls with page
     (function() {
         var memo = document.querySelector('.memo');
-        var footer = document.getElementById('about');
+        var footer = document.querySelector('.site-footer');
         var lifeSection = document.getElementById('view-life');
         if (!memo || !footer || !lifeSection) return;
 

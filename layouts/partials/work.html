@@ -1,1 +1,50 @@
-{{ partial "project-grid.html" . }}
+{{/* Work: image blocks from an Are.na channel (site.Params.arenaChannel), in channel order */}}
+{{ $base := printf "https://api.are.na/v3/channels/%s/contents?per=100&sort=position_desc" site.Params.arenaChannel }}
+{{ $blocks := slice }}
+{{ with partial "get-json.html" (printf "%s&page=1" $base) }}
+    {{ $blocks = .data }}
+    {{ if gt .meta.total_pages 1 }}
+        {{ range seq 2 .meta.total_pages }}
+            {{ with partial "get-json.html" (printf "%s&page=%d" $base .) }}
+                {{ $blocks = $blocks | append .data }}
+            {{ end }}
+        {{ end }}
+    {{ end }}
+{{ end }}
+
+<div class="projects-grid">
+    {{ range where $blocks "type" "Image" }}
+        {{ $img := .image }}
+        {{/* Caption is the block's description; titles are ignored (Are.na fills them with filenames) */}}
+        {{ $caption := "" }}
+        {{ with .description }}{{ $caption = .html }}{{ end }}
+        <figure class="project-card m-0">
+            <div class="project-image">
+                <img src="{{ $img.medium.src }}"
+                    srcset="{{ $img.small.src }} {{ $img.small.width }}w, {{ $img.medium.src }} {{ $img.medium.width }}w, {{ $img.large.src }} {{ $img.large.width }}w"
+                    sizes="(max-width: 768px) 100vw, 25vw"
+                    width="{{ $img.medium.width }}" height="{{ $img.medium.height }}"
+                    alt="{{ $img.alt_text | default ($caption | plainify) }}"
+                    class="lightbox-img" data-full="{{ $img.large.src }}"
+                    loading="lazy" decoding="async" />
+            </div>
+            {{ with $caption }}
+            <figcaption class="project-info"><div class="project-oneline pr-3">{{ . | safeHTML }}</div></figcaption>
+            {{ end }}
+        </figure>
+    {{ end }}
+</div>
+
+<script>
+    // Shuffle work into a random order on each visit
+    (function() {
+        const grid = document.querySelector('#view-work .projects-grid');
+        if (!grid) return;
+        const cards = Array.from(grid.children);
+        for (let i = cards.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [cards[i], cards[j]] = [cards[j], cards[i]];
+        }
+        cards.forEach(card => grid.appendChild(card));
+    })();
+</script>

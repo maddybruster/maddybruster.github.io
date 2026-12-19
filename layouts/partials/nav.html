@@ -20,6 +20,10 @@
 				<input type="checkbox" data-target="view-work"{{ if eq $currentView "view-work" }} checked{{ end }} />
 				work
 			</label>
+			<label class="nav-toggle">
+				<input type="checkbox" data-target="view-about" />
+				about
+			</label>
 			{{ if site.Params.showDevSections }}
 			{{ if where site.RegularPages "Section" "blog" }}
 			<label class="nav-toggle">
@@ -34,7 +38,6 @@
 				<img src="/files/arena.png" alt="Are.na" />
 			</a>
 			<a class="nav-swatch" href="https://special.fish/maddy" target="_blank" rel="noopener" aria-label="Special Fish"></a>
-			<a href="#about">about</a>
 			<a href="mailto:info@maddybruster.com">email me</a>
 		</div>
 	</div>

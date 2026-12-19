@@ -1,0 +1,14 @@
+# Rebuilds the site daily so new Are.na work and life photos show up.
+# Needs a NETLIFY_BUILD_HOOK repo secret (Netlify → Site configuration → Build hooks).
+name: Daily rebuild
+
+on:
+  schedule:
+    - cron: '0 10 * * *'
+  workflow_dispatch:
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - run: curl -fsS -X POST "${{ secrets.NETLIFY_BUILD_HOOK }}"

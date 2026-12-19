@@ -1,0 +1,5 @@
+<div class="blog-centered">
+    <div class="post-content blog-post-content">
+        {{ with site.GetPage "about" }}{{ .Content | safeHTML }}{{ end }}
+    </div>
+</div>

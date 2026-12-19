@@ -22,12 +22,6 @@
         <a href="{{ if eq .Section "blog" }}/blog/{{ else }}{{ .Site.BaseURL }}{{ end }}" class="post-back">{{ if eq .Section "blog" }}← all posts{{ else }}← back{{ end }}</a>
     </main>
 </div>
-<footer class="site-footer">
-    <div id="about">{{ partial "footer.html" }}</div>
-    <div class="site-credits flex flex-col flex-lg-row">
-        <span>© {{ now.Format "2006" }}, maddy bruster &nbsp;design & art direction &nbsp;<span class="location m-0">Brooklyn, NY</span></span>
-        <a href="#top">back to top</a>
-    </div>
-</footer>
+{{ partial "footer.html" . }}
 </body>
 </html>

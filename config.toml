@@ -5,6 +5,14 @@ buildFuture = true
 
 [params]
   showDevSections = false
+  # Work images come from this Are.na channel (are.na/maddy-bruster/<slug>)
+  arenaChannel = 'maddy-site'
+  # Public URL of the R2 bucket that holds life photos + life.json
+  lifeURL = 'https://life.maddybruster.com'
+
+# Re-fetch Are.na / life.json at most every 10 minutes while running hugo server
+[caches.getresource]
+  maxAge = '10m'
 
 ignoreFiles = ['\.tmp\.\d+\.[0-9a-f]+$']
 
@@ -19,8 +27,12 @@ ignoreFiles = ['\.tmp\.\d+\.[0-9a-f]+$']
 [outputs]
   home = ["HTML"]
 
-[permalinks]
-  projects = "/:slug/"
 
 
 
+# content/projects is kept only until work is fully moved to Are.na; Hugo doesn't read it
+[module]
+  [[module.mounts]]
+    source = 'content'
+    target = 'content'
+    excludeFiles = 'projects/**'

@@ -1,0 +1,13 @@
+{{/* Fetch a remote JSON URL at build time. Fails the production build on error so the last good deploy stays live. */}}
+{{ $data := dict }}
+{{ $url := . }}
+{{ with resources.GetRemote $url }}
+    {{ with .Err }}
+        {{ if hugo.IsProduction }}{{ errorf "get-json: %s" . }}{{ else }}{{ warnf "get-json: %s" . }}{{ end }}
+    {{ else }}
+        {{ $data = .Content | transform.Unmarshal }}
+    {{ end }}
+{{ else }}
+    {{ if hugo.IsProduction }}{{ errorf "get-json: unable to fetch %s" $url }}{{ else }}{{ warnf "get-json: unable to fetch %s" $url }}{{ end }}
+{{ end }}
+{{ return $data }}
