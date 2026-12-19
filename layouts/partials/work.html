@@ -20,13 +20,16 @@
         {{ with .description }}{{ $caption = .html }}{{ end }}
         <figure class="project-card m-0">
             <div class="project-image">
-                <img src="{{ $img.medium.src }}"
-                    srcset="{{ $img.small.src }} {{ $img.small.width }}w, {{ $img.medium.src }} {{ $img.medium.width }}w, {{ $img.large.src }} {{ $img.large.width }}w"
+                {{/* Loaded by the script below as each row nears the viewport; aspect-ratio holds the space until then */}}
+                <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw="
+                    data-lazy-src="{{ $img.medium.src }}"
+                    data-lazy-srcset="{{ $img.small.src }} {{ $img.small.width }}w, {{ $img.medium.src }} {{ $img.medium.width }}w, {{ $img.large.src }} {{ $img.large.width }}w"
                     sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     width="{{ $img.medium.width }}" height="{{ $img.medium.height }}"
+                    style="aspect-ratio: {{ $img.medium.width }} / {{ $img.medium.height }}"
                     alt="{{ $img.alt_text | default ($caption | plainify) }}"
-                    class="lightbox-img" data-full="{{ $img.large.src }}"
-                    loading="lazy" decoding="async" />
+                    class="lightbox-img is-lazy" data-full="{{ $img.large.src }}"
+                    decoding="async" />
             </div>
             {{ with $caption }}
             <figcaption class="project-info"><div class="project-oneline pr-3">{{ . | safeHTML }}</div></figcaption>
@@ -46,5 +49,18 @@
             [cards[i], cards[j]] = [cards[j], cards[i]];
         }
         cards.forEach(card => grid.appendChild(card));
+
+        // Load images row by row as they come within 400px of the viewport, then fade them in
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (!entry.isIntersecting) return;
+                const img = entry.target;
+                observer.unobserve(img);
+                img.onload = function() { img.classList.add('is-loaded'); };
+                img.srcset = img.dataset.lazySrcset;
+                img.src = img.dataset.lazySrc;
+            });
+        }, { rootMargin: '0px 0px 400px 0px' });
+        grid.querySelectorAll('img[data-lazy-src]').forEach(img => observer.observe(img));
     })();
 </script>
