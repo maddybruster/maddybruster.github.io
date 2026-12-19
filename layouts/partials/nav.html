@@ -12,10 +12,12 @@
 					{{ $currentView = "view-work" }}
 				{{ end }}
 			{{ end }}
+			{{ if site.Params.showDevSections }}
 			<label class="nav-toggle">
 				<input type="checkbox" data-target="view-life"{{ if eq $currentView "view-life" }} checked{{ end }} />
 				life
 			</label>
+			{{ end }}
 			<label class="nav-toggle">
 				<input type="checkbox" data-target="view-work"{{ if eq $currentView "view-work" }} checked{{ end }} />
 				work

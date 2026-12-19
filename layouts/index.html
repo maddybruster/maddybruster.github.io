@@ -14,9 +14,11 @@
                     <div class="fallback-text">maddybruster.com</div>
                 </div>
             </section>
+            {{ if site.Params.showDevSections }}
             <section id="view-life" class="content-section">
                 {{ partial "life.html" . }}
             </section>
+            {{ end }}
             <section id="view-work" class="content-section">
                 {{ partial "work.html" . }}
             </section>
