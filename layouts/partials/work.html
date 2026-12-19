@@ -1,19 +1,6 @@
-{{/* Work: image blocks from an Are.na channel (site.Params.arenaChannel), in channel order */}}
-{{ $base := printf "https://api.are.na/v3/channels/%s/contents?per=100&sort=position_desc" site.Params.arenaChannel }}
-{{ $blocks := slice }}
-{{ with partial "get-json.html" (printf "%s&page=1" $base) }}
-    {{ $blocks = .data }}
-    {{ if gt .meta.total_pages 1 }}
-        {{ range seq 2 .meta.total_pages }}
-            {{ with partial "get-json.html" (printf "%s&page=%d" $base .) }}
-                {{ $blocks = $blocks | append .data }}
-            {{ end }}
-        {{ end }}
-    {{ end }}
-{{ end }}
-
+{{/* Work: image blocks from Are.na, shuffled and shown 6 at a time */}}
 <div class="projects-grid">
-    {{ range where $blocks "type" "Image" }}
+    {{ range partial "arena-images.html" . }}
         {{ $img := .image }}
         {{/* Caption is the block's description; titles are ignored (Are.na fills them with filenames) */}}
         {{ $caption := "" }}

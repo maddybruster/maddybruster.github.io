@@ -1,0 +1,14 @@
+{{/* Image blocks from the Are.na channel in site.Params.arenaChannel, in channel order */}}
+{{ $base := printf "https://api.are.na/v3/channels/%s/contents?per=100&sort=position_desc" site.Params.arenaChannel }}
+{{ $blocks := slice }}
+{{ with partial "get-json.html" (printf "%s&page=1" $base) }}
+    {{ $blocks = .data }}
+    {{ if gt .meta.total_pages 1 }}
+        {{ range seq 2 .meta.total_pages }}
+            {{ with partial "get-json.html" (printf "%s&page=%d" $base .) }}
+                {{ $blocks = $blocks | append .data }}
+            {{ end }}
+        {{ end }}
+    {{ end }}
+{{ end }}
+{{ return where $blocks "type" "Image" }}
