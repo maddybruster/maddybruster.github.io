@@ -342,7 +342,15 @@ details.accordion p, details.accordion p:hover {
     column-gap: var(--space-3);
     row-gap: 18rem;
     width: 75%;
-    margin: 10% auto 0;
+    margin: 0 auto;
+}
+
+/* The first project (whichever the shuffle puts first) is centred in the window below the nav */
+.project-card:first-child {
+    min-height: calc(100svh - var(--nav-height) - var(--space-2));
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
 }
 
 /* Card width comes from the image's proportions (--w/--h set inline) so the image
