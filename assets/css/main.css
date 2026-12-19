@@ -335,20 +335,41 @@ details.accordion p, details.accordion p:hover {
 }
 
 
-/* Projects grid — 3 columns, generous space between rows */
+/* Projects — one column, each project eases in as it scrolls into view */
 .projects-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: 1fr;
     column-gap: var(--space-3);
-    row-gap: var(--space-6);
-    width: 100%;
+    row-gap: 18rem;
+    width: 75%;
+    margin: 10% auto 0;
 }
 
+/* Card width comes from the image's proportions (--w/--h set inline) so the image
+   never gets taller than the window below the nav, leaving room for the caption */
 .project-card {
     display: block;
     text-decoration: none;
     color: inherit;
     min-width: 0;
+    justify-self: center;
+    width: min(100%, calc((100svh - var(--nav-height) - 7rem) * var(--w) / var(--h)));
+    opacity: 0;
+    transform: translateY(3rem);
+    transition: opacity 1s ease, transform 1s ease;
+}
+
+.project-card.is-visible {
+    opacity: 1;
+    transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .project-card {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
 }
 
 .project-card--draft {
@@ -389,6 +410,7 @@ details.accordion p, details.accordion p:hover {
     width: 100%;
     height: auto;
     display: block;
+    aspect-ratio: var(--w) / var(--h);
 }
 
 .project-image img.is-lazy {
@@ -455,15 +477,9 @@ details.accordion p, details.accordion p:hover {
     height: auto;
 }
 
-@media (max-width: 1024px) {
-    .projects-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
 @media (max-width: 768px) {
     .projects-grid {
-        grid-template-columns: 1fr;
+        width: 100%;
         row-gap: var(--space-5);
     }
 
