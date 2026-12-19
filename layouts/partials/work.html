@@ -22,7 +22,7 @@
             <div class="project-image">
                 <img src="{{ $img.medium.src }}"
                     srcset="{{ $img.small.src }} {{ $img.small.width }}w, {{ $img.medium.src }} {{ $img.medium.width }}w, {{ $img.large.src }} {{ $img.large.width }}w"
-                    sizes="(max-width: 768px) 100vw, 25vw"
+                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     width="{{ $img.medium.width }}" height="{{ $img.medium.height }}"
                     alt="{{ $img.alt_text | default ($caption | plainify) }}"
                     class="lightbox-img" data-full="{{ $img.large.src }}"
