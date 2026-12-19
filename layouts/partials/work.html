@@ -37,6 +37,9 @@
         </figure>
     {{ end }}
 </div>
+<div class="load-more-container" style="text-align: center; margin-top: 2rem;">
+    <button id="load-more-work" class="button" style="display: none;">more</button>
+</div>
 
 <script>
     // Shuffle work into a random order on each visit
@@ -50,17 +53,40 @@
         }
         cards.forEach(card => grid.appendChild(card));
 
-        // Load images row by row as they come within 400px of the viewport, then fade them in
-        const observer = new IntersectionObserver(function(entries) {
-            entries.forEach(function(entry) {
-                if (!entry.isIntersecting) return;
-                const img = entry.target;
-                observer.unobserve(img);
+        // Show 6 at a time behind a "more" button. Each batch's images start loading
+        // one batch early, so they're ready (or close) by the time "more" is clicked.
+        const PER_BATCH = 6;
+        const moreBtn = document.getElementById('load-more-work');
+        const section = document.getElementById('view-work');
+        let shown = 0;
+
+        // Only fetch once the work section is actually showing
+        function loadImages() {
+            if (!section.classList.contains('is-active')) return;
+            cards.slice(0, shown + PER_BATCH).forEach(function(card) {
+                const img = card.querySelector('img[data-lazy-src]');
+                if (!img) return;
                 img.onload = function() { img.classList.add('is-loaded'); };
                 img.srcset = img.dataset.lazySrcset;
                 img.src = img.dataset.lazySrc;
+                img.removeAttribute('data-lazy-src');
             });
-        }, { rootMargin: '0px 0px 400px 0px' });
-        grid.querySelectorAll('img[data-lazy-src]').forEach(img => observer.observe(img));
+        }
+
+        function showMore() {
+            const end = Math.min(shown + PER_BATCH, cards.length);
+            cards.forEach((card, i) => { card.style.display = i < end ? '' : 'none'; });
+            shown = end;
+            loadImages();
+            moreBtn.style.display = shown < cards.length ? 'inline-block' : 'none';
+        }
+
+        moreBtn.addEventListener('click', showMore);
+        showMore();
+        // The homepage script marks the section active after this runs, on load and on toggle
+        window.addEventListener('load', loadImages);
+        document.querySelectorAll('input[data-target="view-work"]').forEach(function(toggle) {
+            toggle.addEventListener('change', function() { setTimeout(loadImages, 0); });
+        });
     })();
 </script>

@@ -71,6 +71,14 @@ body {
     text-decoration: underline;
 }
 
+.site-nav a.button {
+    margin-bottom: 0;
+}
+
+.site-nav a.button:hover {
+    text-decoration: none;
+}
+
 .nav-groups {
     display: flex;
     align-items: center;
