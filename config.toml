@@ -2,6 +2,8 @@ baseURL = 'https://maddybruster.com/'
 languageCode = 'en-us'
 title = 'Maddy Bruster'
 buildFuture = true
+# No /tags/ or /categories/ pages; post tags still show from front matter
+disableKinds = ['taxonomy', 'term']
 
 [params]
   showDevSections = false
