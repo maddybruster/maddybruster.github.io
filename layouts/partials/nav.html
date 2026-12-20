@@ -4,19 +4,11 @@
 		<div class="nav-controls">
 			{{ $currentView := "" }}
 			{{ if not .IsHome }}
-				{{ if eq .Section "life" }}
-					{{ $currentView = "view-life" }}
-				{{ else if eq .Section "blog" }}
+				{{ if eq .Section "blog" }}
 					{{ $currentView = "view-blog" }}
 				{{ else }}
 					{{ $currentView = "view-work" }}
 				{{ end }}
-			{{ end }}
-			{{ if site.Params.showDevSections }}
-			<label class="nav-toggle">
-				<input type="checkbox" data-target="view-life"{{ if eq $currentView "view-life" }} checked{{ end }} />
-				life
-			</label>
 			{{ end }}
 			<label class="nav-toggle">
 				<input type="checkbox" data-target="view-work"{{ if eq $currentView "view-work" }} checked{{ end }} />
@@ -26,13 +18,12 @@
 				<input type="checkbox" data-target="view-about" />
 				about
 			</label>
-			{{ if site.Params.showDevSections }}
+			{{/* Blog shows once any post is published (drafts only count locally) */}}
 			{{ if where site.RegularPages "Section" "blog" }}
 			<label class="nav-toggle">
 				<input type="checkbox" data-target="view-blog"{{ if eq $currentView "view-blog" }} checked{{ end }} />
 				blog
 			</label>
-			{{ end }}
 			{{ end }}
 		</div>
 		<div class="nav-links">

@@ -1,0 +1,31 @@
+---
+# Old project pages (removed) forward to the homepage
+aliases:
+  - /all-possible-copies/
+  - /biz-ideas/
+  - /cim-website/
+  - /ctoha/
+  - /deserts-are-not-empty/
+  - /dimepiece/
+  - /end-magazine-shame/
+  - /endzone-land-letters/
+  - /feld-identity/
+  - /georgicapettus-website/
+  - /interference-archive/
+  - /irma-boom-fan-tshirt/
+  - /locavore-guide/
+  - /no-2-pencil/
+  - /phenomenal-world/
+  - /phenomenal-world-books/
+  - /pw-books-logo/
+  - /reading-101/
+  - /sara-levine-interview/
+  - /smellit-dotcom/
+  - /sugar-cube-issue-one/
+  - /susannah-jacob/
+  - /the-fence-aiga/
+  - /twa-exhibition/
+  - /twa-poster/
+  - /van-alen-institute/
+  - /worker-owned-studio/
+---

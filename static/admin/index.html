@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>blog editor</title>
+  <link rel="stylesheet" href="/admin/style.css">
+</head>
+<body>
+
+  <!-- Sign in: a GitHub token, kept in this browser only and sent only to GitHub -->
+  <section class="login" id="login" hidden>
+    <h1>maddybruster.com / blog</h1>
+    <form id="login-form">
+      <input type="password" id="token" placeholder="GitHub token" autocomplete="off" required>
+      <button class="btn btn--primary">enter</button>
+    </form>
+    <p class="hint">Fine-grained token for the maddybruster.github.io repo with <code>Contents: Read and write</code>.</p>
+  </section>
+
+  <main id="editor" hidden>
+    <header>
+      <h1>maddybruster.com / blog</h1>
+      <div>
+        <button class="link-btn" id="new-btn">new post</button>
+        &nbsp;
+        <button class="link-btn" id="logout-btn">log out</button>
+      </div>
+    </header>
+
+    <form id="post-form">
+      <div class="field">
+        <label for="f-title">Title</label>
+        <input id="f-title" required>
+      </div>
+      <div class="field">
+        <label for="f-date">Date</label>
+        <input id="f-date" type="date" required>
+      </div>
+      <div class="field">
+        <label for="f-draft">Draft</label>
+        <div><input id="f-draft" type="checkbox" checked> <span class="hint" style="display:inline">only visible when running the site locally</span></div>
+      </div>
+      <div class="field field--top">
+        <label for="f-body">Post</label>
+        <div>
+          <textarea id="f-body" placeholder="Write in markdown…"></textarea>
+          <p class="hint"><code>---</code> on its own line = 96px space &nbsp;·&nbsp; <code>{{&lt; line &gt;}}</code> = thin line &nbsp;·&nbsp; blank line above both</p>
+        </div>
+      </div>
+      <div class="field">
+        <label>Image</label>
+        <div>
+          <input type="file" id="f-image" accept="image/*" hidden>
+          <button type="button" class="btn" id="image-btn">+ insert image</button>
+          <span class="status" id="image-status"></span>
+        </div>
+      </div>
+
+      <div class="actions">
+        <span class="status" id="status"></span>
+        <div>
+          <button type="button" class="btn" id="delete-btn" hidden>delete</button>
+          <button class="btn btn--primary" id="save-btn">save</button>
+        </div>
+      </div>
+    </form>
+
+    <section class="posts">
+      <h2>Posts</h2>
+      <div id="post-list"><p class="status">Loading…</p></div>
+    </section>
+  </main>
+
+  <script>
+    const REPO   = 'maddybruster/maddybruster.github.io'
+    const BRANCH = 'main'
+    const POSTS  = 'content/blog'
+    const IMAGES = 'static/images/blog'
+
+    const $ = id => document.getElementById(id)
+    let posts = []
+    let current = null   // { path, sha, frontMatter } of the post being edited, or null for a new one
+
+    // ---- GitHub ----
+
+    const api = (path, opts = {}) => fetch(`https://api.github.com/repos/${REPO}/contents/${path}`, {
+      ...opts,
+      headers: { Authorization: `Bearer ${localStorage.getItem('gh_token')}`, ...opts.headers },
+    })
+
+    const toBase64 = bytes => btoa(Array.from(bytes, b => String.fromCharCode(b)).join(''))
+
+    async function put(path, base64, message, sha) {
+      const res = await api(path, { method: 'PUT', body: JSON.stringify({ message, content: base64, branch: BRANCH, sha }) })
+      if (!res.ok) throw new Error((await res.json()).message)
+      return (await res.json()).content.sha
+    }
+
+    // ---- Front matter: only title, display_title, date and draft are edited; other lines are kept ----
+
+    function parse(text) {
+      const m = text.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/)
+      const lines = m ? m[1].split('\n') : []
+      const get = key => {
+        const line = lines.find(l => l.startsWith(key + ':'))
+        return line ? line.slice(key.length + 1).trim().replace(/^"(.*)"$/, '$1').replace(/\\"/g, '"') : ''
+      }
+      return { lines, title: get('title'), date: get('date'), draft: get('draft') === 'true', body: m ? m[2].replace(/^\n/, '') : text }
+    }
+
+    function build(lines, fields, body) {
+      lines = [...lines]
+      for (const [key, value] of Object.entries(fields)) {
+        const i = lines.findIndex(l => l.startsWith(key + ':'))
+        if (i === -1) lines.push(`${key}: ${value}`)
+        else lines[i] = `${key}: ${value}`
+      }
+      return `---\n${lines.join('\n')}\n---\n\n${body.trim()}\n`
+    }
+
+    const quote = s => `"${s.replace(/\\/g, '\\\\').replace(/"/g, '\\"')}"`
+    const slugify = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'post'
+
+    // ---- Posts list ----
+
+    async function loadPosts() {
+      const res = await api(`${POSTS}?ref=${BRANCH}`)
+      if (res.status === 401) return logout()
+      const files = (await res.json()).filter(f => f.name.endsWith('.md') && f.name !== '_index.md')
+      posts = await Promise.all(files.map(async f => {
+        const raw = await (await api(`${f.path}?ref=${BRANCH}`, { headers: { Accept: 'application/vnd.github.raw' } })).text()
+        return { path: f.path, sha: f.sha, raw, ...parse(raw) }
+      }))
+      posts.sort((a, b) => b.date.localeCompare(a.date))
+
+      const list = $('post-list')
+      list.replaceChildren(...posts.map(p => {
+        const row = document.createElement('div')
+        row.className = 'post-row'
+        row.innerHTML = `<span class="post-title"></span><span class="post-meta"></span><span class="post-meta"></span><button class="link-btn">edit</button>`
+        row.children[0].textContent = p.title || p.path
+        row.children[1].textContent = p.draft ? 'draft' : 'live'
+        row.children[2].textContent = p.date.slice(0, 10)
+        row.querySelector('button').onclick = () => edit(p)
+        return row
+      }))
+      if (!posts.length) list.innerHTML = '<p class="status">No posts yet.</p>'
+    }
+
+    // ---- Edit / new ----
+
+    function edit(p) {
+      current = p
+      $('f-title').value = p.title
+      $('f-date').value = p.date.slice(0, 10)
+      $('f-draft').checked = p.draft
+      $('f-body').value = p.body
+      $('delete-btn').hidden = false
+      setStatus('')
+      window.scrollTo(0, 0)
+    }
+
+    function newPost() {
+      current = null
+      $('post-form').reset()
+      $('f-date').value = new Date().toISOString().slice(0, 10)
+      $('f-draft').checked = true
+      $('delete-btn').hidden = true
+      setStatus('')
+    }
+
+    $('post-form').onsubmit = async e => {
+      e.preventDefault()
+      const title = $('f-title').value.trim()
+      const date = $('f-date').value
+      const draft = $('f-draft').checked
+      const keepDate = current && current.date.slice(0, 10) === date   // don't overwrite a full timestamp
+      const text = build(current ? current.lines : [], {
+        title: quote(title),
+        display_title: quote(title),
+        date: keepDate ? current.date : date,
+        draft: String(draft),
+      }, $('f-body').value)
+
+      $('save-btn').disabled = true
+      setStatus('Saving…')
+      try {
+        let path = current ? current.path : `${POSTS}/${slugify(title)}.md`
+        if (!current && (await api(`${path}?ref=${BRANCH}`)).ok) path = `${POSTS}/${slugify(title)}-${Date.now()}.md`
+        await put(path, toBase64(new TextEncoder().encode(text)), `${current ? 'edit' : 'add'} post: ${title}`, current?.sha)
+        setStatus(draft ? 'Saved as a draft — not on the live site.' : 'Saved. Live in a minute or two, once the site rebuilds.', 'ok')
+        await loadPosts()
+        current = posts.find(p => p.path === path) || null
+        $('delete-btn').hidden = !current
+      } catch (err) {
+        setStatus(`Couldn't save: ${err.message}`, 'err')
+      }
+      $('save-btn').disabled = false
+    }
+
+    $('delete-btn').onclick = async () => {
+      if (!current || !confirm(`Delete "${current.title}"? This can't be undone here.`)) return
+      setStatus('Deleting…')
+      const res = await api(current.path, { method: 'DELETE', body: JSON.stringify({ message: `delete post: ${current.title}`, sha: current.sha, branch: BRANCH }) })
+      if (!res.ok) return setStatus(`Couldn't delete: ${(await res.json()).message}`, 'err')
+      newPost()
+      setStatus('Deleted.', 'ok')
+      loadPosts()
+    }
+
+    // ---- Images: saved to static/images/blog and inserted at the cursor ----
+
+    $('image-btn').onclick = () => $('f-image').click()
+    $('f-image').onchange = async e => {
+      const file = e.target.files[0]
+      if (!file) return
+      const name = `${Date.now()}-${file.name.toLowerCase().replace(/[^a-z0-9.]+/g, '-')}`
+      $('image-status').textContent = 'Uploading…'
+      try {
+        await put(`${IMAGES}/${name}`, toBase64(new Uint8Array(await file.arrayBuffer())), `add image: ${name}`)
+        const body = $('f-body'), at = body.selectionStart
+        const insert = `\n![](/images/blog/${name} "")\n`
+        body.value = body.value.slice(0, at) + insert + body.value.slice(at)
+        $('image-status').textContent = 'Inserted. Add a caption between the quotes if you like.'
+      } catch (err) {
+        $('image-status').textContent = `Couldn't upload: ${err.message}`
+      }
+      e.target.value = ''
+    }
+
+    // ---- Sign in / out ----
+
+    function setStatus(msg, type = '') { $('status').textContent = msg; $('status').className = 'status ' + type }
+
+    function logout() {
+      localStorage.removeItem('gh_token')
+      $('editor').hidden = true
+      $('login').hidden = false
+    }
+
+    function start() {
+      $('login').hidden = true
+      $('editor').hidden = false
+      newPost()
+      loadPosts()
+    }
+
+    $('login-form').onsubmit = e => {
+      e.preventDefault()
+      localStorage.setItem('gh_token', $('token').value.trim())
+      start()
+    }
+    $('logout-btn').onclick = logout
+    $('new-btn').onclick = newPost
+
+    localStorage.getItem('gh_token') ? start() : ($('login').hidden = false)
+  </script>
+</body>
+</html>

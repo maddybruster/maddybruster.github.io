@@ -1,0 +1,2 @@
+# Local only (hugo server): show draft: true posts. The live build never includes drafts.
+buildDrafts = true

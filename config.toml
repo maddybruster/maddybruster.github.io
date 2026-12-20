@@ -6,13 +6,10 @@ buildFuture = true
 disableKinds = ['taxonomy', 'term']
 
 [params]
-  showDevSections = false
   # Work images come from this Are.na channel (are.na/maddy-bruster/<slug>)
   arenaChannel = 'maddy-site'
-  # Public URL of the R2 bucket that holds life photos + life.json
-  lifeURL = 'https://life.maddybruster.com'
 
-# Always fetch Are.na / life.json fresh (one request per build), so new captions show on restart
+# Always fetch Are.na fresh (one request per build), so new captions show on restart
 [caches.getresource]
   maxAge = 0
 
@@ -28,13 +25,3 @@ ignoreFiles = ['\.tmp\.\d+\.[0-9a-f]+$']
 
 [outputs]
   home = ["HTML"]
-
-
-
-
-# content/projects is kept only until work is fully moved to Are.na; Hugo doesn't read it
-[module]
-  [[module.mounts]]
-    source = 'content'
-    target = 'content'
-    excludeFiles = 'projects/**'

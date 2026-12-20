@@ -1,33 +1,32 @@
 # maddybruster.github.io
 
-Hugo site source.
+Source for maddybruster.com: a Hugo site deployed to GitHub Pages by
+`.github/workflows/hugo.yml` on every push to `main`, and once a day.
 
-## Life photo pipeline
-
-Photos dropped into `content/life/` (including `.HEIC`/`.HEIF` straight from
-an iPhone) go through a few Node scripts before the Hugo build. Run them from
-the repo root, in this order:
+## Run locally
 
 ```sh
-node convert-heic.js          # HEIC/HEIF -> JPG, preserving EXIF
-node rename-feed-images.js    # rename to YY-MM-DD(-N).ext based on EXIF date
-node compress-feed-images.js  # resize to max 1200px, compress to JPG q80
+hugo server
 ```
 
-Or just run the whole thing with:
+Drafts (`draft: true`) show locally and are labelled; they never publish.
 
-```sh
-./build.sh
-```
+## Where things live
 
-which runs all three scripts and then `hugo build`.
+- **Work** comes from the Are.na channel set as `arenaChannel` in `config.toml`.
+  Each image block is a project; its description is the caption. The daily
+  rebuild picks up changes.
+- **About** is `content/about.md`, shown as a section on the homepage.
+- **Blog** posts are in `content/blog/`. Start one with
+  `hugo new blog/my-post.md`, or use the editor at `/admin/` (needs a
+  fine-grained GitHub token with Contents: Read and write on this repo).
+  Blog appears in the nav once a post is published.
+- **Styles** are all in `assets/css/main.css`.
 
-Notes:
-- `compress-feed-images.js` tracks completed files in
-  `content/life/.compression-mark` so re-running it only processes new
-  images. Don't delete that file unless you want everything recompressed.
-- `compress-feed-images.js` also does its own HEIC→JPG conversion and
-  EXIF-based renaming as a fallback, so it's safe to run on its own if you
-  skip the first two steps.
-- These same three steps are wired up as VS Code tasks in
-  `.vscode/tasks.json` (used by the "hugo build"/"hugo server" tasks).
+## Writing posts
+
+- `---` on its own line: 96px of blank space
+- `{{< line >}}` on its own line: a thin grey line
+- `![description](image.jpg "caption")`: image with a caption
+
+Leave a blank line above dividers.

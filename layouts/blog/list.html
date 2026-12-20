@@ -6,14 +6,14 @@
     <title>Blog — {{ .Site.Title }}</title>
     {{ partial "head-css.html" . }}
 </head>
-<body class="my-2 mx-3">
+<body>
 {{ partial "nav.html" . }}
 <div class="blog-layout">
     <main class="blog-centered">
         <ul class="blog-list">
             {{ range .Pages.ByDate.Reverse }}
             <li class="blog-list-item">
-                <a href="{{ .RelPermalink }}" class="blog-list-title">{{ .Title }}</a>
+                <a href="{{ .RelPermalink }}" class="blog-list-title">{{ .Title }}{{ if .Draft }} <span class="text-light">(draft)</span>{{ end }}</a>
                 <span class="blog-list-date">{{ .Date.Format "01.02.06" }}</span>
             </li>
             {{ end }}

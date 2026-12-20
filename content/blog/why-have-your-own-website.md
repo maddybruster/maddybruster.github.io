@@ -1,8 +1,8 @@
 ---
-title: why have your own website in 2026?
+title: How to use this blog
 date: 2026-05-01
-draft: false
-display_title: why have your own website in 2026?
+draft: true
+display_title: How to use this blog
 ---
 
 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
@@ -94,10 +94,26 @@ function lorem(ipsum, dolor = 1) {
 | adipiscing | elit       | sed          |
 | do         | eiusmod    | tempor       |
 
-## Horizontal rule
+## Dividers
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+There are two kinds. Put either one on its own line, with a blank line above and below. Without the blank line above, `---` turns the line of text above it into a heading.
+
+### Space
+
+Type `---` for a blank gap of 96px.
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.
 
 ---
 
-Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+
+### Line
+
+Type `{{</* line */>}}` for a thin grey line.
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.
+
+{{< line >}}
+
+Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.

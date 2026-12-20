@@ -6,7 +6,7 @@
         {{ $caption := "" }}
         {{ with .description }}{{ $caption = .html }}{{ end }}
         {{/* --w/--h size the card to fit the window and hold the image's space until it loads */}}
-        <figure class="project-card m-0" style="--w: {{ $img.medium.width }}; --h: {{ $img.medium.height }}">
+        <figure class="project-card" style="--w: {{ $img.medium.width }}; --h: {{ $img.medium.height }}">
             <div class="project-image">
                 {{/* Loaded by the script below, a batch ahead of the "more" button */}}
                 <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw="
@@ -19,7 +19,7 @@
                     decoding="async" />
             </div>
             {{ with $caption }}
-            <figcaption class="project-info"><div class="project-oneline pr-3">{{ . | safeHTML }}</div></figcaption>
+            <figcaption class="project-info"><div class="project-oneline">{{ . | safeHTML }}</div></figcaption>
             {{ end }}
         </figure>
     {{ end }}

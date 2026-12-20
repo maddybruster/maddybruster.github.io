@@ -6,7 +6,7 @@
     <title>{{ .Site.Title }}</title>
     {{ partial "head-css.html" . }}
 </head>
-<body id="top" class="my-2 mx-3">
+<body id="top">
 <div>{{ partial "nav.html" . }}</div>
 <main class="content">
             <section id="view-default" class="content-section is-active">
@@ -14,18 +14,13 @@
                     <div class="fallback-text">maddybruster.com</div>
                 </div>
             </section>
-            {{ if site.Params.showDevSections }}
-            <section id="view-life" class="content-section">
-                {{ partial "life.html" . }}
-            </section>
-            {{ end }}
             <section id="view-work" class="content-section">
                 {{ partial "work.html" . }}
             </section>
             <section id="view-about" class="content-section blog-layout">
                 {{ partial "about.html" . }}
             </section>
-            {{ if site.Params.showDevSections }}
+            {{ if where site.RegularPages "Section" "blog" }}
             <section id="view-blog" class="content-section">
                 {{ partial "blog.html" . }}
             </section>
@@ -48,12 +43,9 @@
                 toggle.checked = state[targetId] || false;
             });
         } else {
-            // First page load - randomly select one enabled section (never about)
-            const enabledToggles = toggles.filter(toggle => !toggle.disabled && toggle.getAttribute('data-target') !== 'view-about');
-            if (enabledToggles.length > 0) {
-                const randomIndex = Math.floor(Math.random() * enabledToggles.length);
-                enabledToggles[randomIndex].checked = true;
-            }
+            // First page load - open work
+            const work = toggles.find(toggle => toggle.getAttribute('data-target') === 'view-work');
+            if (work) work.checked = true;
         }
         
         const saveState = () => {
@@ -75,9 +67,6 @@
                     return;
                 }
                 section.classList.toggle('is-active', toggle.checked);
-                if (toggle.checked) {
-                    hydrateImages(section);
-                }
             });
 
             if (defaultSection) {
@@ -86,34 +75,6 @@
 
         };
         
-        function hydrateImages(container) {
-            if (!container) return;
-
-            const sources = container.querySelectorAll('source[data-srcset]');
-            sources.forEach(source => {
-                source.setAttribute('srcset', source.getAttribute('data-srcset'));
-                source.removeAttribute('data-srcset');
-                if (source.hasAttribute('data-sizes')) {
-                    source.setAttribute('sizes', source.getAttribute('data-sizes'));
-                    source.removeAttribute('data-sizes');
-                }
-            });
-
-            const imgs = container.querySelectorAll('img[data-src]');
-            imgs.forEach(img => {
-                img.setAttribute('src', img.getAttribute('data-src'));
-                img.removeAttribute('data-src');
-                if (img.hasAttribute('data-srcset')) {
-                    img.setAttribute('srcset', img.getAttribute('data-srcset'));
-                    img.removeAttribute('data-srcset');
-                }
-                if (img.hasAttribute('data-sizes')) {
-                    img.setAttribute('sizes', img.getAttribute('data-sizes'));
-                    img.removeAttribute('data-sizes');
-                }
-            });
-        }
-
         toggles.forEach(toggle => toggle.addEventListener('change', function(e) {
             if (this.checked) {
                 toggles.forEach(other => {
@@ -129,33 +90,6 @@
         updateSections();
     })();
 
-    // Memo: fixed at bottom until footer enters view, then scrolls with page
-    (function() {
-        var memo = document.querySelector('.memo');
-        var footer = document.querySelector('.site-footer');
-        var lifeSection = document.getElementById('view-life');
-        if (!memo || !footer || !lifeSection) return;
-
-        var observer = new IntersectionObserver(function(entries) {
-            entries.forEach(function(entry) {
-                if (!lifeSection.classList.contains('is-active')) return;
-                if (entry.isIntersecting) {
-                    var rect = memo.getBoundingClientRect();
-                    memo.style.position = 'absolute';
-                    memo.style.top = (rect.top + window.scrollY) + 'px';
-                    memo.style.bottom = 'auto';
-                    memo.style.opacity = '0';
-                } else if (entry.boundingClientRect.top > 0) {
-                    memo.style.position = '';
-                    memo.style.top = '';
-                    memo.style.bottom = '';
-                    memo.style.opacity = '';
-                }
-            });
-        }, { threshold: 0 });
-
-        observer.observe(footer);
-    })();
 </script>
 </body>
 </html>

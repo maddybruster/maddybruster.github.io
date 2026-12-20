@@ -5,24 +5,16 @@
 {{- $decoding := .decoding | default "async" -}}
 {{- $fetchpriority := .fetchpriority | default "" -}}
 {{- $attrs := .attrs | default dict -}}
-{{- $defer := .defer | default false -}}
 {{- $width := .width | default 0 -}}
 {{- $height := .height | default 0 -}}
 {{- $caption := .caption | default "" -}}
-{{- $placeholder := "data:image/gif;base64,R0lGODlhAQABAAAAACw=" -}}
 
 {{- if not $image -}}
     {{- errorf "responsive-image: missing image" -}}
 {{- end -}}
 
 {{- if $caption }}<figure class="post-figure">{{ end -}}
-{{- if $defer -}}
-<img src="{{ $placeholder }}" data-src="{{ $image.RelPermalink }}" alt="{{ $alt }}" class="{{ $class }}" loading="{{ $loading }}" decoding="{{ $decoding }}"{{- if and $width $height }} width="{{ $width }}" height="{{ $height }}"{{- end }}
-    {{- if $fetchpriority }} fetchpriority="{{ $fetchpriority }}"{{- end -}}
-    {{- range $key, $value := $attrs }} {{ $key }}="{{ $value }}"{{- end -}} />
-{{- else -}}
 <img src="{{ $image.RelPermalink }}" alt="{{ $alt }}" class="{{ $class }}" loading="{{ $loading }}" decoding="{{ $decoding }}"{{- if and $width $height }} width="{{ $width }}" height="{{ $height }}"{{- end }}
     {{- if $fetchpriority }} fetchpriority="{{ $fetchpriority }}"{{- end -}}
     {{- range $key, $value := $attrs }} {{ $key }}="{{ $value }}"{{- end -}} />
-{{- end -}}
 {{- if $caption }}<figcaption class="post-caption">{{ $caption }}</figcaption></figure>{{ end -}}

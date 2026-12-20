@@ -1,0 +1,189 @@
+/* Blog editor — same look as the ithastobereal admin */
+
+:root {
+  --black: #232323;
+  --white: #fff;
+  --grey: #888;
+  --grey-light: #ccc;
+  --ok: #00AD76;
+  --err: #EE1B1F;
+  --font: -apple-system, BlinkMacSystemFont, sans-serif;
+  --size: 0.875rem;
+  --size-sm: 0.65rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  font-family: var(--font);
+  font-size: var(--size);
+  line-height: 1.5;
+  color: var(--black);
+  background: var(--white);
+  margin: 0;
+  padding: 2rem;
+  max-width: 720px;
+}
+
+h1 {
+  font-size: var(--size);
+  font-weight: normal;
+  margin: 0;
+}
+
+[hidden] { display: none !important; }
+
+/* Header */
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 2rem;
+}
+
+.link-btn {
+  font: inherit;
+  font-size: var(--size-sm);
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  color: var(--grey);
+  text-decoration: underline;
+}
+
+.link-btn:hover { color: var(--black); }
+
+/* Form */
+
+label {
+  font-size: var(--size-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--grey);
+}
+
+.field {
+  display: grid;
+  grid-template-columns: 6rem 1fr;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.field--top { align-items: start; }
+
+input, textarea {
+  font: inherit;
+  color: var(--black);
+  border: 1px solid var(--black);
+  padding: 0.4rem 0.6rem;
+  width: 100%;
+  background: none;
+}
+
+input[type="checkbox"] { width: auto; }
+
+textarea {
+  resize: vertical;
+  min-height: 24rem;
+  line-height: 1.6;
+}
+
+input:focus, textarea:focus {
+  outline: 2px solid var(--black);
+  outline-offset: 1px;
+}
+
+.hint {
+  font-size: var(--size-sm);
+  color: var(--grey);
+  margin: 0.4rem 0 0;
+}
+
+.hint code { font-size: inherit; }
+
+/* Buttons */
+
+button { font: inherit; cursor: pointer; }
+
+.btn {
+  background: none;
+  border: 1px solid var(--grey-light);
+  color: var(--black);
+  padding: 0.3rem 0.75rem;
+}
+
+.btn:hover { border-color: var(--black); }
+
+.btn--primary {
+  background: var(--black);
+  color: var(--white);
+  border-color: var(--black);
+  padding: 0.4rem 1.5rem;
+}
+
+.btn--primary:hover { background: #444; }
+
+button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin: 1.5rem 0 0 7rem;
+}
+
+.actions div { display: flex; gap: 0.5rem; }
+
+/* Status */
+
+.status { font-size: var(--size-sm); color: var(--grey); }
+.status.ok  { color: var(--ok); }
+.status.err { color: var(--err); }
+
+/* Posts list */
+
+.posts { margin-top: 3rem; }
+
+.posts h2 {
+  font-size: var(--size-sm);
+  font-weight: normal;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--grey);
+  margin: 0 0 0.5rem;
+}
+
+.post-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto auto;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #eee;
+}
+
+.post-row:first-of-type { border-top: 1px solid #eee; }
+
+.post-title {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.post-meta { font-size: var(--size-sm); color: var(--grey); }
+
+/* Login */
+
+.login form { display: flex; gap: 0.5rem; margin-top: 1.5rem; }
+
+@media (max-width: 600px) {
+  body { padding: 1rem; }
+  .field { grid-template-columns: 1fr; gap: 0.25rem; }
+  .actions { margin-left: 0; }
+  .post-row { grid-template-columns: 1fr auto auto; }
+  .post-row .post-meta { display: none; }
+}

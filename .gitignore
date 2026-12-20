@@ -6,9 +6,6 @@
 node_modules/
 package-lock.json
 
-# Image compression tracking
-content/feed/.compression-mark
-
 # OS
 .DS_Store
 Thumbs.db
@@ -16,5 +13,9 @@ Thumbs.db
 # Local env (contains secrets)
 .env
 
-# Life photos waiting to upload (npm run life)
-life-inbox/
+# Kept locally for the separate life site; never pushed
+content/life/
+scripts/
+
+# Hugo lock file
+.hugo_build.lock
