@@ -75,10 +75,8 @@ body {
     margin-bottom: 0;
 }
 
-/* .button:hover's translate only takes effect on block-level buttons, so the nav one moved while the inline about buttons don't */
 .site-nav a.button:hover {
     text-decoration: none;
-    transform: none;
 }
 
 .nav-groups {
@@ -303,7 +301,6 @@ a:hover {
     background-color: yellow;
     text-decoration: none;
     box-shadow: none;
-    transform: translate(1px, 1px);
 }
 
 details.accordion summary {
