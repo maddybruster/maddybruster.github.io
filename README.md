@@ -23,10 +23,6 @@ Drafts (`draft: true`) show locally and are labelled; they never publish.
   Blog appears in the nav once a post is published.
 - **Styles** are all in `assets/css/main.css`.
 
-## Writing posts
 
-- `---` on its own line: 96px of blank space
-- `{{< line >}}` on its own line: a thin grey line
-- `![description](image.jpg "caption")`: image with a caption
 
-Leave a blank line above dividers.
+

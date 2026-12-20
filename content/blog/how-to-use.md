@@ -17,6 +17,11 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nemo enim ipsam volupta
 
 Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit. At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque.
 
+(all plain text)
+#### Heading four
+##### Heading five
+###### heading six
+
 ---
 
 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Temporibus autem quibusdam et aut officiis debitis aut rerum necessitatibus saepe eveniet ut et voluptates repudiandae sint et molestiae non recusandae.
@@ -117,3 +122,12 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor i
 {{< line >}}
 
 Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+
+Last notes:
+
+- `---` on its own line: 96px of blank space
+- `![description](image.jpg "caption")`: image with a caption
+- Leave a blank line above dividers.
+
+{{< line >}} on its own line: a thin grey line
+

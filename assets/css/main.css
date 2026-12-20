@@ -674,8 +674,7 @@ a:hover {
 .post-content table {
     width: 100%;
     border-collapse: collapse;
-    margin-bottom: 1.25em;
-    font-size: var(--font-size-small);
+    margin-bottom: var(--space-6);
 }
 
 .post-content th,
