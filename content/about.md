@@ -7,7 +7,7 @@ _build:
 
 Maddy Bruster is a graphic designer, writer, and web developer living in New York City. She has written for *The End, The Creative Independent, Dimepiece, New York Review of Architecture*, AIGA's *Eye on Design*, and other publications. She has taught in the Communications Design department, School of Design at the Pratt Institute.
 
-She works collaboratively as part of [wide world web](wideworld.website) and since 2020 she has independently run an evolving design practice collaborating with design and architecture studios, small businesses, startups, cultural institutions, artists, and individuals to realize ideas across printed and digital matter. She works with clients from industries as various as art, architecture, technology, government, advocacy, politics, and sports, and on projects that range from the hyper-commercial (websites for software companies) to one-off articles and illustrations driven by her own interests.
+She works collaboratively as part of wide world web (link coming soon) and since 2020 she has independently run an evolving design practice collaborating with design and architecture studios, small businesses, startups, cultural institutions, artists, and individuals to realize ideas across printed and digital matter. She works with clients from industries as various as art, architecture, technology, government, advocacy, politics, and sports, and on projects that range from the hyper-commercial (websites for software companies) to one-off articles and illustrations driven by her own interests.
 
 <details>
   <summary>more</summary>
